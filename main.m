@@ -7,11 +7,11 @@ params.beta = 0.9;
 params.epsilon = 0.1;
 params.lmax = 50;
 params.maxStateBits = 11;   % IMPORTANT   10 for P_520 and 11 for WRAN 6 for mackey
-params.quantlevls = 32;
-numSamples = 15000;
-frames = 1000;
-cluster_size = 1;
-maxnumiter = 5;
+params.quantlevls = 32;     % Quant Levels for Tanh_MI
+numSamples = 15000;         % Number of Episodes
+frames = 1000;              % Number of Frames for inference
+cluster_size = 1;           % Number of CN's in a check node
+maxnumiter = 5;             % Number of Iterations in one frame
 
 
 SNR = [0 1 2 3 4 5];
