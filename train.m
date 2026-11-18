@@ -45,7 +45,7 @@ else
     sigma = sqrt(1/(2*R*snr));
 
     for i = 1:numSamples
-        rx = 1 +  sigma*randn(1,n);
+        rx = 1 +  sigma*randn(1,cfgLDPCEnc.BlockLength);
         L_set{i} = 2*rx/(sigma^2);
     end
    if method == "Reldec"
