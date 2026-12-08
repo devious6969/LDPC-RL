@@ -13,7 +13,7 @@ i_val      = snr;                   % index part (avoid naming it i: i is the im
 ext        = '.mat';              % file extension; use '' if none
 
 % ---- Build the file name ----
-fileName     = sprintf('%s_%s_snr_%s%s',num2str(method), num2str(code), num2str(i_val), ext);
+fileName     = sprintf('%s_%s_snr_%s_%s_%s%s',num2str(method), num2str(code), num2str(i_val),num2str(numSamples),num2str(params.lmax), ext);
 fullFileName = fullfile(folderPath, fileName);
 
 % ---- Check a single file ----
@@ -55,7 +55,7 @@ else
    end
    outputArg1 = q;
    pathname     = "C:\Users\mbhar\OneDrive\Documents\MATLAB\Ldpc_rl\lpdc_unified\q_tables";
-   fileName     = sprintf('%s_%s_snr_%s%s',num2str(method), num2str(code), num2str(i_val), ext);
+   fileName     = sprintf('%s_%s_snr_%s_%s_%s%s',num2str(method), num2str(code), num2str(i_val),num2str(numSamples),num2str(params.lmax), ext);
    fullFileName = fullfile(pathname, fileName);
    save(fullFileName,"q")
 

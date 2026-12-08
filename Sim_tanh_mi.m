@@ -1,6 +1,6 @@
 function BER = Sim_tanh_mi(H,cluster_size,cfgLDPCEnc,Q,CN_neighbors,SNR,R,frames,params,maxnumiter)
 maxStates = params.quantlevls;
-
+m = height(H);
 parfor j = 1 : frames
 
     bits = zeros(cfgLDPCEnc.NumInformationBits,1);

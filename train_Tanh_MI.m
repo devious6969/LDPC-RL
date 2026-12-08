@@ -1,4 +1,4 @@
-function Q = Tanh_MI(L_set, H, CN_neighbors, params)
+function Q = train_Tanh_MI(L_set, H, CN_neighbors, params)
 
 alpha   = params.alpha;
 beta    = params.beta;

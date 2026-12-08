@@ -1,4 +1,4 @@
-function Q = RELDEC(L_set, H, CN_neighbors, params)
+function Q = train_RELDEC(L_set, H, CN_neighbors, params)
 
 alpha   = params.alpha;
 beta    = params.beta;
