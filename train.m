@@ -49,9 +49,9 @@ else
         L_set{i} = 2*rx/(sigma^2);
     end
    if method == "Reldec"
-       q = RELDEC(L_set, H, CN_neighbors, params);
+       q = train_RELDEC(L_set, H, CN_neighbors, params);
    elseif method == "tanh_mi"
-       q = Tanh_MI(L_set, H, CN_neighbors, params);
+       q = train_Tanh_MI(L_set, H, CN_neighbors, params);
    end
    outputArg1 = q;
    pathname     = "C:\Users\mbhar\OneDrive\Documents\MATLAB\Ldpc_rl\lpdc_unified\q_tables";
