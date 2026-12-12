@@ -1,7 +1,7 @@
 function BER = Sims(method,code,frames,params,snr,Q,cluster_size,maxnumiter)
 
 ext        = '.mat';              % file extension; use '' if none
-path = 'C:\Users\mbhar\OneDrive\Documents\MATLAB\Ldpc_rl\lpdc_unified\Matrices';
+path = '/Users/rithvik/Documents/hnrs/LDPC-RL/Matrices';
 code_fileName = sprintf('%s%s',num2str(code), ext);
 full_code_fileName = fullfile(path,code_fileName);
 load(full_code_fileName,"P","BlockSize");

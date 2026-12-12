@@ -7,7 +7,7 @@ function [outputArg1] = train(method,code,numSamples,params,snr)
 clc;
 
 % ---- Inputs (edit these) ----
-folderPath = 'C:\Users\mbhar\OneDrive\Documents\MATLAB\Ldpc_rl\lpdc_unified\q_tables';   % folder where the files are change accordingly to the path             
+folderPath = '/Users/rithvik/Documents/hnrs/LDPC-RL/q_tables';   % folder where the files are change accordingly to the path             
 % first part of the name (text or number)
 i_val      = snr;                   % index part (avoid naming it i: i is the imaginary unit)
 ext        = '.mat';              % file extension; use '' if none
@@ -23,7 +23,7 @@ if exist(fullFileName, 'file') == 2
     outputArg1 = q;
     % data = load(fullFileName);   % use the file here if needed
 else
-    path = 'C:\Users\mbhar\OneDrive\Documents\MATLAB\Ldpc_rl\lpdc_unified\Matrices';
+    path = '/Users/rithvik/Documents/hnrs/LDPC-RL/Matrices';
     code_fileName = sprintf('%s%s',num2str(code), ext);
     full_code_fileName = fullfile(path,code_fileName);
     load(full_code_fileName,"P","BlockSize");
@@ -49,12 +49,12 @@ else
         L_set{i} = 2*rx/(sigma^2);
     end
    if method == "Reldec"
-       q = RELDEC(L_set, H, CN_neighbors, params);
+       q = train_RELDEC(L_set, H, CN_neighbors, params);
    elseif method == "tanh_mi"
-       q = Tanh_MI(L_set, H, CN_neighbors, params);
+       q = train_Tanh_MI(L_set, H, CN_neighbors, params);
    end
    outputArg1 = q;
-   pathname     = "C:\Users\mbhar\OneDrive\Documents\MATLAB\Ldpc_rl\lpdc_unified\q_tables";
+   pathname     = "/Users/rithvik/Documents/hnrs/LDPC-RL/q_tables";
    fileName     = sprintf('%s_%s_snr_%s_%s_%s%s',num2str(method), num2str(code), num2str(i_val),num2str(numSamples),num2str(params.lmax), ext);
    fullFileName = fullfile(pathname, fileName);
    save(fullFileName,"q")
