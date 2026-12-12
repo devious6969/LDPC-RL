@@ -21,6 +21,8 @@ if method == "Reldec"
     BER = Sim_Reldec(H,cluster_size,cfgLDPCEnc,Q,CN_neighbors,SNR,R,frames,params,maxnumiter);
 elseif method == "tanh_mi"
     BER = Sim_tanh_mi(H,cluster_size,cfgLDPCEnc,Q,CN_neighbors,SNR,R,frames,params,maxnumiter);
+elseif method == "4-vector"
+    BER = Sim_4vector(H,cluster_size,cfgLDPCEnc,Q,CN_neighbors,SNR,R,frames,params,maxnumiter);
 end
 
 

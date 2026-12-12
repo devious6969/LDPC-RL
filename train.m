@@ -52,6 +52,8 @@ else
        q = train_RELDEC(L_set, H, CN_neighbors, params);
    elseif method == "tanh_mi"
        q = train_Tanh_MI(L_set, H, CN_neighbors, params);
+   elseif method == "4-vector"
+       q = train_4vector(L_set, H, CN_neighbors, params);
    end
    outputArg1 = q;
    pathname     = "/Users/rithvik/Documents/hnrs/LDPC-RL/q_tables";
