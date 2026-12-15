@@ -1,13 +1,13 @@
-function [outputArg1] = train(method,code,numSamples,params,snr)
+function [outputArg1] = train(method,code,numSamples,params,snr,thisDir)
 
 % check_file_exists.m
 % Checks whether a file named <wran>_snr_<i>.<ext> is present.
 % "wran" and "i" come from variables; "snr" is fixed text.
 
-clc;
+% clc;
 
 % ---- Inputs (edit these) ----
-folderPath = '/Users/rithvik/Documents/hnrs/LDPC-RL/q_tables';   % folder where the files are change accordingly to the path             
+folderPath = fullfile(thisDir, 'q_tables');   % folder where the files are change accordingly to the path             
 % first part of the name (text or number)
 i_val      = snr;                   % index part (avoid naming it i: i is the imaginary unit)
 ext        = '.mat';              % file extension; use '' if none
@@ -23,7 +23,8 @@ if exist(fullFileName, 'file') == 2
     outputArg1 = q;
     % data = load(fullFileName);   % use the file here if needed
 else
-    path = '/Users/rithvik/Documents/hnrs/LDPC-RL/Matrices';
+    fprintf('File Not FOUND: %s\n', fullFileName);
+    path = fullfile(thisDir, 'Matrices');
     code_fileName = sprintf('%s%s',num2str(code), ext);
     full_code_fileName = fullfile(path,code_fileName);
     load(full_code_fileName,"P","BlockSize");
@@ -56,9 +57,8 @@ else
        q = train_4vector(L_set, H, CN_neighbors, params);
    end
    outputArg1 = q;
-   pathname     = "/Users/rithvik/Documents/hnrs/LDPC-RL/q_tables";
    fileName     = sprintf('%s_%s_snr_%s_%s_%s%s',num2str(method), num2str(code), num2str(i_val),num2str(numSamples),num2str(params.lmax), ext);
-   fullFileName = fullfile(pathname, fileName);
+   fullFileName = fullfile(folderPath, fileName);
    save(fullFileName,"q")
 
 end

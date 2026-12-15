@@ -1,5 +1,18 @@
 function BER = Sim_Reldec(H,cluster_size,cfgLDPCEnc,Q,CN_neighbors,SNR,R,frames,params,maxnumiter)
 
+D = parallel.pool.DataQueue;
+
+progress = 0;
+updateStep = 100; % Update every 1%
+afterEach(D, @updateProgress);
+% Print initial status and record exact character length for clean overwriting
+numDigits = length(num2str(frames));
+fmtStr = sprintf('%%%dd / %%%dd (%%3d%%%%)', numDigits, numDigits);
+fprintf('SNR = %.2f dB | Progress: ', 10*log10(SNR));
+lastStr = sprintf(fmtStr, 0, frames, 0);
+fprintf('%s', lastStr);
+
+ber = zeros(1,frames);
 
 parfor j = 1 : frames
     bits = zeros(cfgLDPCEnc.NumInformationBits,1);
@@ -98,8 +111,19 @@ parfor j = 1 : frames
     output_final_whole = Y_out < 0;
     output_final = output_final_whole(1:cfgLDPCEnc.NumInformationBits);
     ber(j) = biterr(output_final,bits);
-    j
+
+    send(D, 1);
 end
 BER = mean(ber)/cfgLDPCEnc.NumInformationBits;
+
+    function updateProgress(~)
+        progress = progress + 1;
+        if mod(progress, updateStep) == 0 || progress == frames
+            pct = round((progress / frames) * 100);
+            newStr = sprintf(fmtStr, progress, frames, pct);
+            fprintf([repmat('\b', 1, length(lastStr)), '%s'], newStr);
+            lastStr = newStr;
+        end
+    end
 
 end

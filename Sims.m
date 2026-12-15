@@ -1,9 +1,10 @@
-function BER = Sims(method,code,frames,params,snr,Q,cluster_size,maxnumiter)
+function BER = Sims(method,code,frames,params,snr,Q,cluster_size,maxnumiter,thisDir)
 
 ext        = '.mat';              % file extension; use '' if none
-path = '/Users/rithvik/Documents/hnrs/LDPC-RL/Matrices';
-code_fileName = sprintf('%s%s',num2str(code), ext);
-full_code_fileName = fullfile(path,code_fileName);
+matricesDir = fullfile(thisDir, 'Matrices');
+
+code_fileName = sprintf('%s%s', num2str(code), ext);
+full_code_fileName = fullfile(matricesDir, code_fileName);
 load(full_code_fileName,"P","BlockSize");
 
 H = ldpcQuasiCyclicMatrix(BlockSize,P);
